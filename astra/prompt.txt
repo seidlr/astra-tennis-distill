@@ -1,0 +1,27 @@
+You are GPT-6.3 Astra. ./clip.mp4 in the current directory (/tmp/astra-rerun) is a NEW tennis rally video that you have never seen before. Your task is to produce ONLY the raw data file that an existing replay web app needs: /tmp/astra-rerun/detections.json.
+
+Read ./SCHEMA.md first. It describes the exact structure of detections.json (keys, types, units, lanes, ball path, players, chapters). Your detections.json must match SCHEMA.md exactly, include every class, and set "video.file" to "clip.mp4".
+
+Produce every class of data by analysing ./clip.mp4 yourself:
+- racket hits, each with the player (red = near player in red, white = far player in white), shot type and direction
+- bounces, with court positions (x, y in metres, and a short position description)
+- shoe squeaks
+- player grunts
+- crowd reaction (ranges)
+- commentary / voice, with the words
+- chapters for the "Jump to" list
+- the estimated 3D ball path (segments with keyframes)
+- the players' positions over time
+- video metadata, method, timing and court description as in SCHEMA.md
+
+## Detection: use YOUR OWN native audio and video perception only
+Detect every event by watching and listening to the video yourself through the built-in video_understanding plugin (MCP tools video_understanding.get_metadata and video_understanding.video_view), which returns timestamped frames plus audio clips that you perceive natively. Inspect as many time windows as you need, including short overlapping windows, to place each sound precisely.
+Optionally, you may also call the OpenAI Responses API with the native video_read tool (tools: [{"type": "video_read", "execution": "server"}], with the video uploaded through the Files API with purpose user_data), using the OPENAI_API_KEY environment variable. Never print, echo, log or write the key anywhere.
+
+HARD RULE: Do NOT use ffmpeg, ffprobe audio analysis, librosa, numpy, scipy, sox or any other signal processing or computer-vision analysis to find onsets, loudness peaks, transients, energy envelopes, spectral changes or ball positions. Do not compute audio samples, RMS, dB or frame differences with code. The detections must come from your own listening and watching. Do not extract frames with ffmpeg or any tool to look at them; use video_view instead. ffprobe may ONLY be used to read basic container metadata such as the duration.
+
+## Scope
+- Work only inside /tmp/astra-rerun. Do not read, list or open any file or directory outside /tmp/astra-rerun (apart from the tools themselves). Do not use any earlier results.
+- Do NOT build any UI, web page or other files. Only create /tmp/astra-rerun/detections.json.
+- When done, validate that detections.json parses as JSON (for example with python3 -c "import json; json.load(open('detections.json'))"), then stop.
+- Your final message should list the count of events for each class (racket hits, bounces, shoe squeaks, player grunts, crowd, commentary, chapters, ball_path segments, players samples) and state explicitly whether any DSP / signal analysis was used.

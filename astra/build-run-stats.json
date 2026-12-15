@@ -1,0 +1,18 @@
+{
+ "run": "Astra built this repository, the app extension, the agent skill and the explainer video",
+ "model": "gpt-6.3-astra",
+ "reasoning_effort": "high",
+ "client": "Codex CLI 0.177.4 (codex exec, workspace-write sandbox)",
+ "wall_seconds": 870.33,
+ "model_requests": 107,
+ "long_context_requests": 0,
+ "usage": {
+  "input_tokens": 10260306,
+  "cached_input_tokens": 10102496,
+  "uncached_input_tokens": 157810,
+  "output_tokens": 36696,
+  "reasoning_output_tokens": 2506
+ },
+ "cost_usd_api_equivalent": 6.77,
+ "cost_note": "API-equivalent at $8/M uncached input, $0.40/M cached, $40/M output; no request exceeded 272k input tokens. Covered by the ChatGPT (Codex) subscription; no API bill. Recorded by the orchestrator from the Codex event log and session token counts."
+}

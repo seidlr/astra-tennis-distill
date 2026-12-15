@@ -1,0 +1,235 @@
+{
+  "video": {
+    "file": "clip.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 24.0,
+    "duration": 28.06201171875
+  },
+  "frames_viewed": [
+    {
+      "t": 0,
+      "purpose": "geometry",
+      "resolution": 1920
+    },
+    {
+      "t": 0.5,
+      "purpose": "geometry",
+      "resolution": 1920
+    },
+    {
+      "t": 9,
+      "purpose": "static_check",
+      "resolution": 960
+    },
+    {
+      "t": 18,
+      "purpose": "static_check",
+      "resolution": 960
+    },
+    {
+      "t": 27,
+      "purpose": "static_check",
+      "resolution": 960
+    }
+  ],
+  "court_corners_px": {
+    "near_left": [
+      -10.03,
+      870.6
+    ],
+    "near_right": [
+      1908.97,
+      871.9
+    ],
+    "far_right": [
+      1380.06,
+      256.79
+    ],
+    "far_left": [
+      531.06,
+      256.21
+    ]
+  },
+  "other_landmarks_px": {
+    "near_singles_left": [
+      231,
+      869.5
+    ],
+    "near_singles_right": [
+      1672,
+      871.5
+    ],
+    "far_singles_left": [
+      636,
+      256.5
+    ],
+    "far_singles_right": [
+      1273,
+      255.5
+    ],
+    "near_baseline_center_mark": [
+      956.5,
+      870.5
+    ],
+    "far_baseline_center_mark": [
+      956,
+      254
+    ],
+    "near_service_left": [
+      392,
+      627
+    ],
+    "near_service_right": [
+      1515,
+      627
+    ],
+    "near_service_T": [
+      957.5,
+      627
+    ],
+    "far_service_left": [
+      585,
+      331
+    ],
+    "far_service_right": [
+      1324,
+      331
+    ],
+    "far_service_T": [
+      956,
+      330
+    ],
+    "net_post_left_base": [
+      324,
+      449
+    ],
+    "net_post_right_base": [
+      1589,
+      449
+    ]
+  },
+  "homography_court_to_image": [
+    [
+      174.93385195741658,
+      50.92075907688407,
+      949.4844297613012
+    ],
+    [
+      0.120630217324292,
+      -12.262559874744522,
+      871.2499811302024
+    ],
+    [
+      0.000002318389752674182,
+      0.053020919788284285,
+      1
+    ]
+  ],
+  "homography_image_to_court": [
+    [
+      0.00571648006181433,
+      0.000056543929072134375,
+      -5.476972708870756
+    ],
+    [
+      0.000011598835423594445,
+      -0.017106466128575415,
+      14.892995378087718
+    ],
+    [
+      -6.282339514285885e-7,
+      0.0009070004373733341,
+      0.21037238440852649
+    ]
+  ],
+  "camera": {
+    "model": "pinhole, zero distortion assumed",
+    "focal_length_px": 3207.8777098976384,
+    "principal_point_px": [
+      960,
+      540
+    ],
+    "position_m": [
+      0.058040563629963265,
+      -17.387106400986585,
+      6.128025877695504
+    ],
+    "pitch_deg": 13.519158303456926,
+    "yaw_deg": 0.0025053120266560003,
+    "roll_deg": 0.03968592155427521,
+    "rotation_world_to_camera": [
+      [
+        0.9999997662421746,
+        0.00011819518136827606,
+        0.0006734578645798774
+      ],
+      [
+        0.000682428109056107,
+        -0.23377046143884367,
+        -0.9722915744006765
+      ],
+      [
+        0.000042514376783321624,
+        0.9722918067064894,
+        -0.2337704874528831
+      ]
+    ]
+  },
+  "camera_static": true,
+  "camera_motion_note": "At 9, 18 and 27 s the near baseline remains at about row 435-436 and the far baseline at row 128 in the 960x540 views. Sidelines and service intersections also stay aligned. No visible pan, tilt or zoom.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 28.06201171875,
+      "court_corners_px": {
+        "near_left": [
+          -10.03,
+          870.6
+        ],
+        "near_right": [
+          1908.97,
+          871.9
+        ],
+        "far_right": [
+          1380.06,
+          256.79
+        ],
+        "far_left": [
+          531.06,
+          256.21
+        ]
+      },
+      "homography_court_to_image": [
+        [
+          174.93385195741658,
+          50.92075907688407,
+          949.4844297613012
+        ],
+        [
+          0.120630217324292,
+          -12.262559874744522,
+          871.2499811302024
+        ],
+        [
+          0.000002318389752674182,
+          0.053020919788284285,
+          1
+        ]
+      ]
+    }
+  ],
+  "confidence": {
+    "overall": 0.91,
+    "corners": 0.98,
+    "focal_length": 0.83,
+    "camera_position": 0.84
+  },
+  "method": "Read painted line centers by eye in two full-resolution video_view frames. Extended the left doubles sideline to the near baseline just off screen. Fit focal length and pose by least squares to the four manual corner estimates. Reported corners are fitted projections. Formed H from K times the first two rotation columns and translation -RC, normalized and inverted it. Checked against visually read service intersections.",
+  "assumptions": [
+    "Regulation flat ITF court, with line centers approximating ideal boundaries.",
+    "Square pixels, zero skew, principal point at image center. Focal length and pose depend on these assumptions.",
+    "Positive roll rotates the projected image clockwise. Small deviations in the painted lines are approximated by a single planar projection.",
+    "Frame resolutions are given as image widths in pixels. Static between sampled times is assumed."
+  ]
+}

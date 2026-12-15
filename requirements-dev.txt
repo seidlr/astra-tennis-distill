@@ -1,0 +1,3 @@
+-r requirements-asr.txt
+playwright==1.65.3
+pillow==13.0.0

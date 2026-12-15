@@ -1,0 +1,13 @@
+_inputs/
+.venv/
+.cache/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+out/
+*.log
+coreml-cache/
+models/tiny.en/model.bin
+models/hf/
+scratch/

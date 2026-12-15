@@ -1,0 +1,14 @@
+{
+ "model": "gpt-6.3-astra",
+ "reasoning_effort": "high",
+ "wall_seconds": 62.28,
+ "usage": {
+  "input_tokens": 178133,
+  "cached_input_tokens": 142829,
+  "output_tokens": 2563
+ },
+ "cost_usd_api_equivalent": 0.44,
+ "cost_usd_batch_api_equivalent": 0.22,
+ "frames_viewed": "0.0 s and 0.5 s at 1920 px; 9, 18, 27 s at 960 px; no audio",
+ "note": "evaluate.py / arcs.py / run_arcs.py are the evaluation scripts written afterwards to compare with the local fit; camera.json is Astra's output."
+}

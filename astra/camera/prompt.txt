@@ -1,0 +1,44 @@
+You are GPT-6.3 Astra. ./clip.mp4 in the current directory (/tmp/astra-camera) is a 28 s tennis rally recorded from a broadcast camera behind one baseline (1920x1080, 24 fps). Your ONLY task is to estimate the court ground plane and the camera, and write the result to /tmp/astra-camera/camera.json. We are timing this run, so work efficiently.
+
+## Use YOUR OWN native visual perception only
+Look at the video yourself through the built-in video_understanding plugin (MCP tools video_understanding.get_metadata and video_understanding.video_view), which returns frames that you perceive natively. HARD RULE: do NOT use ffmpeg, ffprobe frame extraction, OpenCV, numpy line detection, or any other computer-vision / image analysis code to find court lines or corners or to compute the geometry from pixels. Do not extract frames with any tool to look at them; use video_view instead. Do not request audio. ffprobe may only be used to read basic container metadata (duration, size). You MAY use plain arithmetic (a calculator or a short python calculation) on pixel coordinates that YOU read off the frames yourself, e.g. to solve a homography or a camera from your own corner readings. For accurate pixel readings, view the frames at full resolution (resolution 1920 or the highest available).
+
+## Be smart about what you look at
+The camera is expected to be (almost) static, so do NOT watch the whole clip. View only:
+- 2 to 4 still frames sampled within the first second of the clip (at full resolution) to read the court geometry,
+- plus 2 to 3 spot-check frames spread across the rest of the clip (e.g. around 10 s, 18 s, 27 s), at a lower resolution is fine, ONLY to confirm whether the camera stays static (compare court-line positions).
+Keep the number of tool calls small.
+
+## Coordinate conventions
+- Pixels: image coordinates in the 1920x1080 frame, origin top-left, u right, v down.
+- Court coordinates in metres: origin at the CENTRE of the NEAR baseline (the baseline closest to the camera, at the bottom of the image); x increases to screen right; y increases toward the FAR baseline (y = 0 near baseline, y = 11.885 net, y = 23.77 far baseline); z up from the court surface.
+- ITF court: length 23.77 m, doubles width 10.97 m, singles width 8.23 m, service lines 6.40 m from the net.
+- The 4 doubles-court corners: near-left (-5.485, 0), near-right (5.485, 0), far-right (5.485, 23.77), far-left (-5.485, 23.77).
+
+## Output: /tmp/astra-camera/camera.json with exactly these keys
+{
+  "video": {"file": "clip.mp4", "width": 1920, "height": 1080, "fps": 24.0, "duration": <seconds>},
+  "frames_viewed": [{"t": <seconds>, "purpose": "geometry|static_check", "resolution": <int>}],
+  "court_corners_px": {"near_left": [u, v], "near_right": [u, v], "far_right": [u, v], "far_left": [u, v]},
+  "other_landmarks_px": {"<name e.g. near_singles_left, far_service_T, net_post_left_base ...>": [u, v]},
+  "homography_court_to_image": [[...],[...],[...]],   // 3x3, maps [x, y, 1] court metres -> image pixels (homogeneous); H[2][2] = 1
+  "homography_image_to_court": [[...],[...],[...]],   // 3x3 inverse, maps [u, v, 1] pixels -> court ground plane metres
+  "camera": {
+    "model": "pinhole, zero distortion assumed",
+    "focal_length_px": <float>,
+    "principal_point_px": [cx, cy],
+    "position_m": [X, Y, Z],          // camera centre in court coordinates (metres); Z = camera height above the court
+    "pitch_deg": <float>,            // downward tilt from horizontal, positive = looking down
+    "yaw_deg": <float>,              // 0 = looking straight along +y (toward the far baseline); positive = turned to screen right
+    "roll_deg": <float>,             // rotation about the optical axis, positive = clockwise in the image
+    "rotation_world_to_camera": [[...],[...],[...]]   // 3x3, OpenCV convention (x right, y down, z forward)
+  },
+  "camera_static": <true|false>,
+  "camera_motion_note": "<what the spot-check frames show>",
+  "segments": [{"start": 0.0, "end": 28.062, "court_corners_px": {...}, "homography_court_to_image": [[...],[...],[...]]}],  // one entry if static
+  "confidence": {"overall": <0..1>, "corners": <0..1>, "focal_length": <0..1>, "camera_position": <0..1>},
+  "method": "<short note: how you read the corners and how you derived the homography and camera>",
+  "assumptions": ["..."]
+}
+
+Validate that camera.json parses as JSON, then stop. Your final message should give the 4 corner pixel positions, the camera focal length, position/height and angles, whether the camera is static, and state explicitly whether any computer-vision or frame-extraction code was used and which frames you viewed.
